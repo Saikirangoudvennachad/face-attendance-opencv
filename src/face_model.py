@@ -9,6 +9,12 @@ MODEL_PATH = MODELS_DIR / "lbph_model.yml"
 
 CASCADE_PATH = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
 
+# LBPH distance at or below which a face is accepted (lower = stricter).
+# Chosen with src/evaluate.py: at the old value of 65, 70-86% of faces of
+# people who were never enrolled were accepted; at 45 that drops to 0-0.2%.
+# See README "Accuracy" before changing it.
+CONFIDENCE_THRESHOLD = 45.0
+
 
 def ensure_dirs():
     FACES_DIR.mkdir(parents=True, exist_ok=True)
@@ -119,7 +125,7 @@ def load_model():
     return recognizer
 
 
-def predict_user_id(recognizer, frame, confidence_threshold: float = 65.0):
+def predict_user_id(recognizer, frame, confidence_threshold: float = CONFIDENCE_THRESHOLD):
     """
     Returns (user_id or None, confidence, face_box)
     Lower confidence is better for LBPH.

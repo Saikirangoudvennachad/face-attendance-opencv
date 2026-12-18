@@ -5,7 +5,7 @@ import cv2
 
 from camera import open_camera, read_frame, release_camera
 from db import add_user, list_users, log_attendance, recent_attendance
-from face_model import save_face_samples, train_model, load_model, predict_user_id
+from face_model import save_face_samples, train_model, load_model, predict_user_id, CONFIDENCE_THRESHOLD
 
 class AttendanceUI:
     def __init__(self, root: tk.Tk):
@@ -165,7 +165,7 @@ class AttendanceUI:
                 if frame is None:
                     continue
 
-                uid, conf, box = predict_user_id(self.recognizer, frame, confidence_threshold=65.0)
+                uid, conf, box = predict_user_id(self.recognizer, frame, confidence_threshold=CONFIDENCE_THRESHOLD)
                 if box:
                     x, y, w, h = box
                     cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
